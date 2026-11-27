@@ -1,4 +1,4 @@
-<h1 align="center">📱 PhoneInspector</h1>
+<h1 align="center">📱 Phone Inspector Pro</h1>
 <p align="center"><b>A Windows desktop tool that inspects Android phones over ADB and grades their condition for resale</b></p>
 
 <p align="center">
@@ -11,7 +11,9 @@
 </p>
 
 > 🔒 **Source code is private.** This repository is a public overview of the project.
-> 🚧 **Status: in active development.**
+> 🚧 **Status: early stage.** The app shell and modules are in place, and the inspection features are being built module by module.
+
+![Home dashboard](screenshots/01-home-dashboard.png)
 
 ---
 
@@ -21,6 +23,18 @@ Buying a used phone is risky: battery health, hidden faults and a fair price are
 PhoneInspector connects to an Android phone over USB, reads its hardware and health data through **ADB**,
 runs a set of diagnostic tests, saves an inspection record, and (planned) suggests a fair price and prints a report.
 It's built to pair with [Dastiphone](https://github.com/umarnasrullah/DastiPhone-Showcase), my phone marketplace.
+
+## 🧩 App modules
+
+| Module | Purpose | Status |
+|---|---|---|
+| **Home** | Dashboard, *Scan for Devices*, live test results table (test · status · measurement · details) | ✅ UI ready |
+| **Inspection** | Run the diagnostic test suite on a connected phone | 🔨 In progress |
+| **Connected Devices** | Phones detected over ADB (USB debugging) | 🔨 In progress |
+| **Inspection History** | Past inspections saved in SQLite | 🔨 In progress |
+| **Reports** | Printable / PDF inspection report for the buyer | 🗓️ Planned |
+| **Price Calculator** | Fair resale price from model, condition and test results | 🗓️ Planned |
+| **Settings** | ADB path, preferences | 🗓️ Planned |
 
 ## 🏗️ Architecture: clean, layered .NET solution
 
@@ -46,12 +60,13 @@ PhoneInspector.slnx
 
 ## 🗺️ Roadmap
 
-- [x] Solution structure & domain models
-- [x] ADB device detection
-- [x] Diagnostic engine + battery health test
-- [x] Inspection history with EF Core / SQLite
-- [ ] More tests (screen, sensors, storage, IMEI / PTA check)
-- [ ] Price estimation engine
+- [x] Layered solution structure & domain models
+- [x] Desktop shell with navigation for all modules
+- [x] Home dashboard with device scan and results table
+- [ ] ADB device detection wired into the UI
+- [ ] Diagnostic tests: battery health first, then screen, sensors, storage, IMEI / PTA check
+- [ ] Inspection history (EF Core / SQLite)
+- [ ] Price calculator
 - [ ] PDF inspection report
 
 ## 👤 Author
